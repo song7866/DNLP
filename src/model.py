@@ -6,7 +6,7 @@ from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.svm import LinearSVC
 
-from data import tokenize
+from .data import tokenize
 
 UNK = "<UNK>"
 
@@ -57,8 +57,18 @@ def transform(model, titles):
 
 def predict(model, titles):
     if any(not tokenize(title) for title in titles):
-        raise ValueError("입력 제목에는 단어나 숫자가 있어야 합니다.")
+        raise ValueError("제목에 글자 또는 숫자가 필요함")
     return model["classifier"].predict(transform(model, titles))
+
+
+def predict_examples(model, entries):
+    titles = [entry["title"] for entry in entries]
+    predictions = predict(model, titles)
+    return [
+        {"title": entry["title"], "expected": entry.get("expected", ""),
+         "author": entry.get("author", ""), "prediction": str(prediction)}
+        for entry, prediction in zip(entries, predictions)
+    ]
 
 
 def evidence(model, features, predicted, gold, names, label_index):

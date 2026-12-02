@@ -12,9 +12,10 @@ from urllib.request import urlopen
 
 from sklearn.model_selection import StratifiedGroupKFold
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache"
 RESULTS = ROOT / "results"
+DETAILS = RESULTS / "details"
 HASHES = {
     "train": "e1ceadbcfc654bfbd241ac8170fe825ceeb6e7c0686f05181befeaef778d0031",
     "dev": "608c7cab523aea7c3bab25c5dd4adba2458d4cae77322c523617ed3c4712433b",
@@ -29,7 +30,9 @@ def save_json(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def save_csv(path, rows, columns):
+def save_csv(path, rows, columns=None):
+    if columns is None:
+        columns = list(rows[0])
     with Path(path).open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=columns)
         writer.writeheader()
@@ -68,7 +71,7 @@ def article_key(url):
 
 
 def normalized_variant(words):
-    # Ignore trailing wire-service update markers when grouping, never as labels.
+    # Group update markers (e.g. 종합2보) with other versions of the same article.
     return tuple(w for w in words if not re.fullmatch(r"(?:속보|종합\d*보?|\d+보)", w))
 
 
@@ -114,7 +117,7 @@ def prepare_splits(config):
                 keys.append(("one-edit", canonical))
             if len(canonical) >= 6:
                 for j in range(len(canonical)):
-                    keys.append(("one-edit", canonical[:j] + canonical[j+1:]))
+                    keys.append(("one-edit", canonical[:j] + canonical[j + 1:]))
             for key in keys:
                 if key in keys_seen:
                     join(current, keys_seen[key])
