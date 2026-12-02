@@ -1,4 +1,3 @@
-"""Read pinned YNAT files and build disjoint headline groups."""
 import csv
 import hashlib
 import json
@@ -27,7 +26,12 @@ def load_json(path):
 
 
 def save_json(path, value):
-    Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path = Path(path)
+    text = json.dumps(value, ensure_ascii=False, indent=2) + "\n"
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        temp_path = Path(folder) / path.name
+        temp_path.write_text(text, encoding="utf-8")
+        temp_path.replace(path)
 
 
 def save_csv(path, rows, columns=None):
@@ -71,7 +75,7 @@ def article_key(url):
 
 
 def normalized_variant(words):
-    # Group update markers (e.g. 종합2보) with other versions of the same article.
+    # 같은 기사의 후속 보도를 찾을 때 ‘속보’, ‘종합2보’ 같은 표시를 뺀다.
     return tuple(w for w in words if not re.fullmatch(r"(?:속보|종합\d*보?|\d+보)", w))
 
 
@@ -110,9 +114,7 @@ def prepare_splits(config):
             keys = [("article", rows[-1]["article"]), ("normalized", "".join(words))]
             if canonical:
                 keys.append(("variant", canonical))
-            # One inserted/deleted or substituted token in headlines sharing at
-            # least five ordered tokens creates one family. Use separate key
-            # prefix so the article/url keys cannot collide with tokens.
+            # 한 단어를 뺐을 때 다섯 단어 이상이 같은 순서로 남는 제목도 묶는다.
             if len(canonical) >= 5:
                 keys.append(("one-edit", canonical))
             if len(canonical) >= 6:

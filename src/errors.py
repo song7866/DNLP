@@ -1,11 +1,10 @@
-"""시험 후 실제 오답 10건의 단어별 기여도와 주석자 선택을 대조."""
 from collections import Counter, defaultdict
 
 from .data import CACHE, RESULTS, load_source, save_csv
 from .model import evidence, transform
 
 
-# Observations for the ten cases picked by the rule in save_error_report().
+# 기사 ID별 오답 해석
 INTERPRETATIONS = {
     "ynat-v1_dev_00067": "반복된 허위 신고를 다룬 제목. ‘성희롱’보다 ‘욕’이 두 분야의 점수 차이에 크게 작용했음.",
     "ynat-v1_dev_00000": "융자와 이사비의 허용 기준을 다뤘음. ‘무이자’와 ‘5억원’이 경제 쪽 점수를 높였고, 주석자 한 명도 경제를 선택했음.",
@@ -45,7 +44,7 @@ def save_error_report(model, test, predicted, revision):
     save_csv(CACHE / "test_errors_full.csv", errors, [
         "guid", "title", "gold", "prediction", "evidence_for_prediction", "evidence_for_gold",
     ])
-    # Annotator choices enter the analysis only after the predictions are final.
+    # 주석자의 선택은 예측이 끝난 뒤 오답을 해석할 때만 쓴다.
     raw = load_source("dev", revision)
     votes = {r["guid"]: Counter(r["annotations"]["annotations"]["first-scope"]) for r in raw}
     by_pair = defaultdict(list)
