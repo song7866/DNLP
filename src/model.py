@@ -13,7 +13,7 @@ UNK = "<UNK>"
 def make_vocabulary(rows, min_df):
     df = Counter()
     for row in rows:
-        # 한 제목에서 반복된 단어는 한 번만 센다.
+        # 한 제목에서 반복된 단어는 한 번만 집계함
         df.update(set(row["words"]))
     retained = sorted(word for word, count in df.items() if count >= min_df)
     return {word: i for i, word in enumerate([UNK, *retained])}
@@ -75,7 +75,7 @@ def evidence(model, features, predicted, gold, names, label_index):
     if model["kind"] == "A":
         return "", ""
     clf = model["classifier"]
-    # 양수 기여도는 예측 분야, 음수 기여도는 정답 분야 쪽으로 점수를 높인다.
+    # 양수는 예측 분야, 음수는 정답 분야에 유리한 단어를 뜻함
     difference = clf.coef_[label_index[predicted]] - clf.coef_[label_index[gold]]
     contributions = [(names[i], float(w * difference[i]))
                      for i, w in zip(features.indices, features.data)]
