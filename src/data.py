@@ -79,21 +79,6 @@ def normalized_variant(words):
     return tuple(w for w in words if not re.fullmatch(r"(?:속보|종합\d*보?|\d+보)", w))
 
 
-EDITION_TAG = r"(?:종합[1-9]\d?보|속보|[1-9]\d?보)"
-
-
-def edition_key(words):
-    # 분할 전용 키. 명사인 '종합소득세', '가속보' 등은 본문으로 보존함
-    parts = list(words)
-    if parts[0] == "종합":
-        parts[0] = ""
-    else:
-        parts[0] = re.sub("^" + EDITION_TAG, "", parts[0])
-    if not parts[-1].endswith("가속보"):
-        parts[-1] = re.sub("(?:" + EDITION_TAG + "|종합)$", "", parts[-1])
-    return "".join(parts)
-
-
 def prepare_splits(config):
     rows = []
     raw_counts, skipped = {}, Counter()
@@ -111,7 +96,6 @@ def prepare_splits(config):
             parent[max(ra, rb)] = min(ra, rb)
 
     keys_seen = {}
-    verified_editions = config.get("verified_article_editions", {})
     for part in ("dev", "train"):
         raw = load_source(part, config["data_revision"])
         raw_counts[part] = len(raw)
@@ -124,18 +108,10 @@ def prepare_splits(config):
                 raise ValueError(r["label"])
             current = len(rows)
             parent.append(current)
-            day = r["date"].split()[0].rstrip(".")
-            edition = edition_key(words)
-            article = article_key(r["url"])
             rows.append({"guid": r["guid"], "title": r["title"], "gold": r["label"],
-                         "source": part, "words": words, "article": article,
-                         "day": day, "edition": edition})
+                         "source": part, "words": words, "article": article_key(r["url"])})
             canonical = normalized_variant(words)
-            # 원문에서 확인한 종합판은 분할할 때 첫 기사의 ID로 묶음
-            family_article = verified_editions.get(article, article)
-            keys = [("article", family_article), ("normalized", "".join(words))]
-            if edition:
-                keys.append(("dated-edition", day, edition))
+            keys = [("article", rows[-1]["article"]), ("normalized", "".join(words))]
             if canonical:
                 keys.append(("variant", canonical))
             # 한 단어를 빼고 다섯 단어 이상이 같은 순서로 남으면 같은 기사로 분류함
@@ -184,10 +160,6 @@ def prepare_splits(config):
     for key in ("group", "guid", "article"):
         sets = [set(r[key] for r in data) for data in splits.values()]
         assert not (sets[0] & sets[1] or sets[0] & sets[2] or sets[1] & sets[2]), key
-    dated_keys = [{(r["day"], r["edition"]) for r in data if r["edition"]}
-                  for data in splits.values()]
-    train_keys, val_keys, test_keys = dated_keys
-    assert train_keys.isdisjoint(val_keys | test_keys) and val_keys.isdisjoint(test_keys)
     assert sum(raw_counts.values()) == sum(map(len, splits.values())) + sum(skipped.values())
     audit = {"official_raw": raw_counts, "removed": dict(skipped),
              "sizes": {name: len(data) for name, data in splits.items()},

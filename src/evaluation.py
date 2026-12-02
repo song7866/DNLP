@@ -5,12 +5,6 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 from .data import DETAILS, RESULTS, save_csv, save_json
 from .model import predict
 
-MODEL_DESCRIPTIONS = {
-    "A": "최빈 분야 기준선",
-    "B": "단어 TF-IDF + 선형 SVM",
-    "C": "단어 및 인접 단어 쌍 TF-IDF + 선형 SVM",
-}
-
 
 def evaluate_models(models, rows, split, labels):
     titles = [row["title"] for row in rows]
@@ -21,8 +15,7 @@ def evaluate_models(models, rows, split, labels):
         predicted = predict(model, titles)
         predictions[name] = predicted
         scores.append({
-            "split": split, "model": name, "model_description": MODEL_DESCRIPTIONS[name],
-            "n": len(gold),
+            "split": split, "model": name, "n": len(gold),
             "accuracy": accuracy_score(gold, predicted),
             "macro_f1": f1_score(gold, predicted, labels=labels, average="macro", zero_division=0),
         })
