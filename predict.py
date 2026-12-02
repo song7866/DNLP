@@ -1,4 +1,4 @@
-"""학습된 모델로 뉴스 제목 한 개 또는 JSON 파일의 제목을 분류."""
+"""뉴스 제목의 분야를 예측합니다."""
 import argparse
 from pathlib import Path
 

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "터널에서도 자율주행차 위치 찾는 센서 개발",
+    "expected": "IT과학",
+    "author": "AI 시연 예시",
+    "prediction": "IT과학"
+  },
+  {
+    "title": "전기차 배터리 공동 구매로 생산 원가 절감",
+    "expected": "경제",
+    "author": "AI 시연 예시",
+    "prediction": "경제"
+  },
+  {
+    "title": "대학가 횡단보도 앞 불법 주차 집중 단속",
+    "expected": "사회",
+    "author": "AI 시연 예시",
+    "prediction": "사회"
+  },
+  {
+    "title": "대학 농구 결승전 연장 끝에 두 점 차 승리",
+    "expected": "스포츠",
+    "author": "AI 시연 예시",
+    "prediction": "스포츠"
+  },
+  {
+    "title": "대전 자전거 축제에 가족 체험 코스 개설",
+    "expected": "생활문화",
+    "author": "AI 시연 예시",
+    "prediction": "생활문화"
+  }
+]

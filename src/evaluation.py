@@ -1,4 +1,3 @@
-"""분할별 평가, 어휘 사용과 검증 예측 비교."""
 from collections import Counter
 
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
@@ -30,7 +29,7 @@ def token_examples(rows, vocab):
         if not (3 <= len(words) <= 5 and len(row["title"]) <= 27):
             continue
         ids = [vocab.get(word, 0) for word in words]
-        # First show a title with known words, then one containing an unknown.
+        # 둘째 예시에는 미등록 단어(ID 0)가 있는 제목을 넣는다.
         if not examples and 0 in ids:
             continue
         if len(examples) == 1 and 0 not in ids:
@@ -56,7 +55,6 @@ def save_split_report(splits, audit, labels, vocab):
 
 
 def save_validation_report(rows, predictions, selected, vocab):
-    """개별 예측을 같은 제목끼리 비교하고 미등록 단어 및 길이별로 집계."""
     records = []
     slices = {
         "제목 길이": {"4토큰 이하": [], "5–7토큰": [], "8토큰 이상": []},
