@@ -10,7 +10,7 @@ import sklearn
 from src.data import CACHE, DETAILS, RESULTS, ROOT, load_json, prepare_splits, save_csv, save_json, tokenize
 from src.errors import save_error_report
 from src.evaluation import evaluate_models, save_split_report, save_test_report, save_validation_report
-from src.model import fit, make_vocabulary, predict_examples
+from src.model import UNK, fit, make_vocabulary, predict_examples
 
 
 def save_model_and_demo(model, splits):
@@ -31,6 +31,7 @@ def save_model_and_demo(model, splits):
 def main():
     config = load_json(ROOT / "config.json")
     labels = config["labels"]
+    RESULTS.mkdir(exist_ok=True)
     DETAILS.mkdir(parents=True, exist_ok=True)
     splits, audit = prepare_splits(config)
     train, valid, test = splits["train"], splits["validation"], splits["test"]
@@ -69,7 +70,18 @@ def main():
         "versions": {"python": platform.python_version(), "scikit_learn": sklearn.__version__,
                      "numpy": np.__version__, "scipy": scipy.__version__, "joblib": joblib.__version__},
     }
-    save_json(RESULTS / "summary.json", summary)
+    save_json(DETAILS / "run_summary.json", summary)
+    save_json(RESULTS / "summary.json", {
+        "dataset": "KLUE YNAT v1.1",
+        "official_raw": audit["official_raw"], "excluded": audit["removed"],
+        "split_sizes": audit["sizes"],
+        "tokenizer": "NFKC, casefold, contiguous letters or digits",
+        "minimum_training_documents_per_word": config["min_document_frequency"],
+        "word_vocab_size_including_unk": len(vocab), "unknown_word_id": vocab[UNK],
+        "validation_word_tokens": n_tokens, "validation_unk_tokens": n_unk,
+        "validation_word_oov": n_unk / n_tokens, "selected": selected,
+        "test_correct": len(test) - n_errors, "test_errors": n_errors,
+    })
     print(f"선택 모델 {selected} | 시험 정답 {len(test) - n_errors:,} / {len(test):,}")
     print(f"모델별 정확도와 macro-F1 → {RESULTS / 'metrics.csv'}")
 
