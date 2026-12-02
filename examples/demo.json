@@ -1,32 +1,32 @@
 [
   {
-    "title": "터널에서도 자율주행차 위치 찾는 센서 개발",
+    "title": "국내 연구진, 빗길에서 차선 인식 오류 줄이는 기술 개발",
     "expected": "IT과학",
     "author": "AI 시연 예시",
     "prediction": "IT과학"
   },
   {
-    "title": "전기차 배터리 공동 구매로 생산 원가 절감",
+    "title": "배터리 교체 비용 내리자 중고 전기차 거래 늘어",
     "expected": "경제",
     "author": "AI 시연 예시",
-    "prediction": "경제"
+    "prediction": "IT과학"
   },
   {
-    "title": "대학가 횡단보도 앞 불법 주차 집중 단속",
+    "title": "대전시, 통학로 횡단보도 앞에 공유 킥보드 주차 금지",
     "expected": "사회",
     "author": "AI 시연 예시",
     "prediction": "사회"
   },
   {
-    "title": "대학 농구 결승전 연장 끝에 두 점 차 승리",
-    "expected": "스포츠",
-    "author": "AI 시연 예시",
-    "prediction": "스포츠"
-  },
-  {
-    "title": "대전 자전거 축제에 가족 체험 코스 개설",
+    "title": "폐철길 따라 달리는 자전거길, 주말 나들이 코스로 개방",
     "expected": "생활문화",
     "author": "AI 시연 예시",
     "prediction": "생활문화"
+  },
+  {
+    "title": "전국 대학 사이클 대회, 마지막 바퀴에서 추월한 선수가 우승",
+    "expected": "스포츠",
+    "author": "AI 시연 예시",
+    "prediction": "스포츠"
   }
 ]
