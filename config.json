@@ -1,6 +1,9 @@
 {
   "seed": 42,
   "cv_folds_for_validation": 10,
+  "verified_article_editions": {
+    "001/0009187577": "001/0009187574"
+  },
   "min_document_frequency": 2,
   "linear_svm_C": 1.0,
   "svm_max_iter": 10000,
