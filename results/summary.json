@@ -10,18 +10,18 @@
     "train_duplicate": 56
   },
   "split_sizes": {
-    "train": 41045,
-    "validation": 4559,
+    "train": 41040,
+    "validation": 4564,
     "test": 9106
   },
   "tokenizer": "NFKC, casefold, contiguous letters or digits",
   "minimum_training_documents_per_word": 2,
-  "word_vocab_size_including_unk": 28144,
+  "word_vocab_size_including_unk": 28057,
   "unknown_word_id": 0,
-  "validation_word_tokens": 32988,
-  "validation_unk_tokens": 7915,
-  "validation_word_oov": 0.23993573420637807,
-  "selected": "B",
-  "test_correct": 6402,
-  "test_errors": 2704
+  "validation_word_tokens": 33126,
+  "validation_unk_tokens": 7967,
+  "validation_word_oov": 0.24050594699027955,
+  "selected": "C",
+  "test_correct": 6310,
+  "test_errors": 2796
 }
