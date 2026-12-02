@@ -1,4 +1,4 @@
-"""KLUE YNAT 학습, 모델 선택, 시험 평가 및 보고서용 결과 재생성."""
+# 세 모델을 학습하고 점수를 비교한다.
 import hashlib
 import platform
 
@@ -14,7 +14,8 @@ from src.model import UNK, fit, make_vocabulary, predict_examples
 
 
 def save_model_and_demo(model, splits):
-    entries = load_json(ROOT / "examples" / "demo_inputs.json")
+    demo_path = ROOT / "examples" / "demo.json"
+    entries = load_json(demo_path)
     source_titles = {tuple(row["words"]) for rows in splits.values() for row in rows}
     if any(tuple(tokenize(entry["title"])) in source_titles for entry in entries):
         raise ValueError("시연 입력이 실험 데이터의 제목과 겹침")
@@ -25,7 +26,9 @@ def save_model_and_demo(model, splits):
     rows = predict_examples(reloaded, entries)
     assert rows == predict_examples(model, entries)
     assert rows[::-1] == predict_examples(reloaded, entries[::-1])
-    save_csv(RESULTS / "demo_predictions.csv", rows)
+    for entry, row in zip(entries, rows):
+        entry["prediction"] = row["prediction"]
+    save_json(demo_path, entries)
 
 
 def main():
@@ -47,7 +50,7 @@ def main():
     model = models[selected]
     n_tokens, n_unk = save_validation_report(valid, valid_predictions, selected, vocab)
 
-    # All settings and the model choice are fixed before accessing test metrics.
+    # 모델은 검증 점수로 고르고, 시험 점수는 마지막에 확인한다.
     test_predictions, test_scores = evaluate_models(models, test, "test", labels)
     scores = valid_scores + test_scores
     save_csv(RESULTS / "metrics.csv", scores)
