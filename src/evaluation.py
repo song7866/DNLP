@@ -29,7 +29,7 @@ def token_examples(rows, vocab):
         if not (3 <= len(words) <= 5 and len(row["title"]) <= 27):
             continue
         ids = [vocab.get(word, 0) for word in words]
-        # 둘째 예시에는 미등록 단어(ID 0)가 있는 제목을 넣는다.
+        # 두 번째 예시에는 미등록 단어(ID 0)가 있는 제목을 사용함
         if not examples and 0 in ids:
             continue
         if len(examples) == 1 and 0 not in ids:
