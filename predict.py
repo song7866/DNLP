@@ -1,38 +1,34 @@
-"""Run an arbitrary headline or a JSON list through the trained classifier."""
+"""학습된 모델로 뉴스 제목 한 개 또는 JSON 파일의 제목을 분류."""
 import argparse
 from pathlib import Path
 
 import joblib
 
-from data import CACHE, load_json, save_csv
-from model import predict
-
-
-def demo(model, entries):
-    predictions = predict(model, [r["title"] for r in entries])
-    return [{**{k: entry.get(k, "") for k in ("title", "expected", "author")},
-             "prediction": str(p)} for entry, p in zip(entries, predictions)]
+from src.data import CACHE, load_json, save_csv
+from src.model import predict, predict_examples
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("title", nargs="?")
-    group.add_argument("--file", type=Path, help="JSON list with title, expected, author")
-    parser.add_argument("--output", type=Path, help="save batch predictions to CSV")
+    inputs = parser.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("title", nargs="?", help="분류할 뉴스 제목")
+    inputs.add_argument("--file", type=Path, help="제목 목록 JSON 파일")
+    parser.add_argument("--output", type=Path, help="여러 제목의 예측을 저장할 CSV")
     args = parser.parse_args()
-    path = CACHE / "model.joblib"
-    if not path.exists():
-        parser.error("학습 파일이 없습니다. 먼저 python run.py를 실행하세요.")
-    model = joblib.load(path)
+
+    model_path = CACHE / "model.joblib"
+    if not model_path.exists():
+        parser.error("저장된 모델이 없음. 먼저 python run.py 실행")
+    if args.output and not args.file:
+        parser.error("--output은 --file과 함께 사용")
+
+    model = joblib.load(model_path)
     if args.file:
-        rows = demo(model, load_json(args.file))
+        rows = predict_examples(model, load_json(args.file))
         for row in rows:
             print(f'{row["title"]} → {row["prediction"]}')
         if args.output:
             save_csv(args.output, rows, ("title", "expected", "author", "prediction"))
-    elif args.output:
-        parser.error("--output은 --file과 함께 사용하세요.")
     else:
         print(predict(model, [args.title])[0])
 
