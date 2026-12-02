@@ -1,118 +1,27 @@
 {
-  "audit": {
-    "official_raw": {
-      "dev": 9107,
-      "train": 45678
-    },
-    "removed": {
-      "train_overlaps_official_dev_family": 18,
-      "dev_duplicate": 1,
-      "train_duplicate": 56
-    },
-    "sizes": {
-      "train": 41045,
-      "validation": 4559,
-      "test": 9106
-    },
-    "label_counts": {
-      "train": {
-        "생활문화": 5185,
-        "사회": 4597,
-        "IT과학": 4680,
-        "스포츠": 6948,
-        "세계": 7496,
-        "정치": 6648,
-        "경제": 5491
-      },
-      "validation": {
-        "생활문화": 562,
-        "세계": 823,
-        "스포츠": 752,
-        "사회": 531,
-        "IT과학": 553,
-        "정치": 728,
-        "경제": 610
-      },
-      "test": {
-        "사회": 3700,
-        "IT과학": 554,
-        "경제": 1348,
-        "생활문화": 1369,
-        "정치": 722,
-        "세계": 835,
-        "스포츠": 578
-      }
-    },
-    "unique_groups": {
-      "train": 40167,
-      "validation": 4464,
-      "test": 9077
-    }
+  "dataset": "KLUE YNAT v1.1",
+  "official_raw": {
+    "dev": 9107,
+    "train": 45678
   },
-  "selected": "B",
-  "metrics": [
-    {
-      "split": "validation",
-      "model": "A",
-      "n": 4559,
-      "accuracy": 0.18052204430796226,
-      "macro_f1": 0.04369060890800021
-    },
-    {
-      "split": "validation",
-      "model": "B",
-      "n": 4559,
-      "accuracy": 0.8074139065584558,
-      "macro_f1": 0.7928776719430459
-    },
-    {
-      "split": "validation",
-      "model": "C",
-      "n": 4559,
-      "accuracy": 0.8058784821232726,
-      "macro_f1": 0.7916625309211921
-    },
-    {
-      "split": "test",
-      "model": "A",
-      "n": 9106,
-      "accuracy": 0.0916977816824072,
-      "macro_f1": 0.023998735395979135
-    },
-    {
-      "split": "test",
-      "model": "B",
-      "n": 9106,
-      "accuracy": 0.7030529321326597,
-      "macro_f1": 0.7082790440098827
-    },
-    {
-      "split": "test",
-      "model": "C",
-      "n": 9106,
-      "accuracy": 0.6893257193059521,
-      "macro_f1": 0.6970085884025334
-    }
-  ],
-  "word_types_in_training": 75179,
+  "excluded": {
+    "train_overlaps_official_dev_family": 18,
+    "dev_duplicate": 1,
+    "train_duplicate": 56
+  },
+  "split_sizes": {
+    "train": 41045,
+    "validation": 4559,
+    "test": 9106
+  },
+  "tokenizer": "NFKC, casefold, contiguous letters or digits",
+  "minimum_training_documents_per_word": 2,
   "word_vocab_size_including_unk": 28144,
-  "feature_counts": {
-    "A": 0,
-    "B": 28144,
-    "C": 59884
-  },
-  "majority_label": "세계",
+  "unknown_word_id": 0,
   "validation_word_tokens": 32988,
   "validation_unk_tokens": 7915,
   "validation_word_oov": 0.23993573420637807,
-  "test_errors": 2704,
+  "selected": "B",
   "test_correct": 6402,
-  "split_manifest_sha256": "8f362a628333b04aeba822b650d219c3a80e634158020c18dd5b85fc29c10df2",
-  "versions": {
-    "python": "3.13.5",
-    "scikit_learn": "1.6.1",
-    "numpy": "2.1.3",
-    "scipy": "1.15.3",
-    "joblib": "1.4.2"
-  }
+  "test_errors": 2704
 }
