@@ -1,4 +1,4 @@
-# 세 모델을 학습하고 점수를 비교한다.
+# 세 모델을 학습하고 점수를 비교함
 import hashlib
 import platform
 
@@ -50,7 +50,7 @@ def main():
     model = models[selected]
     n_tokens, n_unk = save_validation_report(valid, valid_predictions, selected, vocab)
 
-    # 모델은 검증 점수로 고르고, 시험 점수는 마지막에 확인한다.
+    # 검증 점수로 모델을 고른 뒤 시험 점수를 확인함
     test_predictions, test_scores = evaluate_models(models, test, "test", labels)
     scores = valid_scores + test_scores
     save_csv(RESULTS / "metrics.csv", scores)
