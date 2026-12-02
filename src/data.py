@@ -75,7 +75,7 @@ def article_key(url):
 
 
 def normalized_variant(words):
-    # 같은 기사의 후속 보도를 찾을 때 ‘속보’, ‘종합2보’ 같은 표시를 뺀다.
+    # 후속 기사를 찾을 때 ‘속보’, ‘종합2보’ 같은 표시를 제외함
     return tuple(w for w in words if not re.fullmatch(r"(?:속보|종합\d*보?|\d+보)", w))
 
 
@@ -114,7 +114,7 @@ def prepare_splits(config):
             keys = [("article", rows[-1]["article"]), ("normalized", "".join(words))]
             if canonical:
                 keys.append(("variant", canonical))
-            # 한 단어를 뺐을 때 다섯 단어 이상이 같은 순서로 남는 제목도 묶는다.
+            # 한 단어를 빼고 다섯 단어 이상이 같은 순서로 남으면 같은 기사로 분류함
             if len(canonical) >= 5:
                 keys.append(("one-edit", canonical))
             if len(canonical) >= 6:
