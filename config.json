@@ -1,0 +1,10 @@
+{
+  "seed": 42,
+  "cv_folds_for_validation": 10,
+  "min_document_frequency": 2,
+  "linear_svm_C": 1.0,
+  "svm_max_iter": 10000,
+  "labels": ["IT과학", "경제", "사회", "생활문화", "세계", "스포츠", "정치"],
+  "model_selection": "maximum validation macro-F1; earlier model wins a tie",
+  "data_revision": "3efd98708a40ff49251fddde35453f8fbb11f536"
+}
