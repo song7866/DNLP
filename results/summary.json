@@ -5,23 +5,23 @@
     "train": 45678
   },
   "excluded": {
-    "train_overlaps_official_dev_family": 19,
+    "train_overlaps_official_dev_family": 18,
     "dev_duplicate": 1,
     "train_duplicate": 56
   },
   "split_sizes": {
-    "train": 41034,
-    "validation": 4569,
+    "train": 41040,
+    "validation": 4564,
     "test": 9106
   },
   "tokenizer": "NFKC, casefold, contiguous letters or digits",
   "minimum_training_documents_per_word": 2,
-  "word_vocab_size_including_unk": 28172,
+  "word_vocab_size_including_unk": 28057,
   "unknown_word_id": 0,
-  "validation_word_tokens": 33116,
-  "validation_unk_tokens": 7788,
-  "validation_word_oov": 0.2351733301123324,
-  "selected": "B",
-  "test_correct": 6457,
-  "test_errors": 2649
+  "validation_word_tokens": 33126,
+  "validation_unk_tokens": 7967,
+  "validation_word_oov": 0.24050594699027955,
+  "selected": "C",
+  "test_correct": 6310,
+  "test_errors": 2796
 }

@@ -111,7 +111,6 @@ def prepare_splits(config):
             parent[max(ra, rb)] = min(ra, rb)
 
     keys_seen = {}
-    verified_editions = config.get("verified_article_editions", {})
     for part in ("dev", "train"):
         raw = load_source(part, config["data_revision"])
         raw_counts[part] = len(raw)
@@ -126,14 +125,11 @@ def prepare_splits(config):
             parent.append(current)
             day = r["date"].split()[0].rstrip(".")
             edition = edition_key(words)
-            article = article_key(r["url"])
             rows.append({"guid": r["guid"], "title": r["title"], "gold": r["label"],
-                         "source": part, "words": words, "article": article,
+                         "source": part, "words": words, "article": article_key(r["url"]),
                          "day": day, "edition": edition})
             canonical = normalized_variant(words)
-            # 원문에서 확인한 종합판은 분할할 때 첫 기사의 ID로 묶음
-            family_article = verified_editions.get(article, article)
-            keys = [("article", family_article), ("normalized", "".join(words))]
+            keys = [("article", rows[-1]["article"]), ("normalized", "".join(words))]
             if edition:
                 keys.append(("dated-edition", day, edition))
             if canonical:
