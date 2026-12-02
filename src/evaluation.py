@@ -116,6 +116,6 @@ def save_test_report(rows, predictions, labels):
     scores = classification_report(gold, predictions, labels=labels, output_dict=True, zero_division=0)
     save_csv(DETAILS / "per_class.csv", [{"label": label, **scores[label]} for label in labels])
     matrix = confusion_matrix(gold, predictions, labels=labels)
-    save_csv(DETAILS / "confusion.csv", [
+    save_csv(RESULTS / "confusion.csv", [
         {"gold": label, **dict(zip(labels, counts))} for label, counts in zip(labels, matrix)
     ])

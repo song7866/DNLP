@@ -15,7 +15,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / ".cache"
 RESULTS = ROOT / "results"
-DETAILS = RESULTS / "details"
+DETAILS = CACHE / "details"
 HASHES = {
     "train": "e1ceadbcfc654bfbd241ac8170fe825ceeb6e7c0686f05181befeaef778d0031",
     "dev": "608c7cab523aea7c3bab25c5dd4adba2458d4cae77322c523617ed3c4712433b",
