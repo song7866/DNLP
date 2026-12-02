@@ -32,7 +32,7 @@ python predict.py "자율주행차 보행자 인식 센서 개발"
 
 ## 새 제목 5개 예측
 
-[시연 제목과 예측 결과](examples/demo.json)에 AI가 작성한 가상 제목 5개와 모델의 예측(`prediction`)을 담았음. 직접 시연하려면 파일을 복사해 `title`에 새 제목, `expected`에 예상 분야, `author`에 작성자를 입력. 모델은 제목만 읽어 분야를 예측하며 시연 결과는 시험 점수에서 제외.
+[시연 제목과 예측 결과](examples/demo.json)에 송지성이 제공한 모빌리티 뉴스 제목 5개와 실행 전 예상 분야(`expected`), 모델의 실제 예측(`prediction`)을 담았음. 직접 시연하려면 파일을 복사해 `title`에 새 제목, `expected`에 예상 분야, `author`에 작성자를 입력. 모델은 제목만 읽어 분야를 예측하며 시연 결과는 시험 점수에서 제외.
 
 ```bash
 cp examples/demo.json examples/my_inputs.json
