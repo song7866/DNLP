@@ -1,4 +1,4 @@
-"""뉴스 제목의 분야를 예측합니다."""
+# 뉴스 제목의 분야를 예측함
 import argparse
 from pathlib import Path
 
@@ -9,7 +9,7 @@ from src.model import predict, predict_examples
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="뉴스 제목 분야 예측")
     inputs = parser.add_mutually_exclusive_group(required=True)
     inputs.add_argument("title", nargs="?", help="분류할 뉴스 제목")
     inputs.add_argument("--file", type=Path, help="제목 목록 JSON 파일")
